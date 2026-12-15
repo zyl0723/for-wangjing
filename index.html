@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071612">
+  <title>王婧的圣诞夜 · 2026</title>
+  <meta name="description" content="给王婧的一份圣诞礼物：摇一摇雪景球，拆开一封信，再点亮一棵挂着奶娃的圣诞树。">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="王婧的圣诞夜 · 2026">
+  <meta property="og:description" content="有一份小小的礼物，穿过十二月的雪，悄悄来到你面前。">
+  <meta property="og:image" content="https://zyl0723.github.io/for-wangjing/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="王婧的圣诞夜：一只黄色奶娃和一份圣诞礼物">
+  <meta property="og:url" content="https://zyl0723.github.io/for-wangjing/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="王婧的圣诞夜 · 2026">
+  <meta name="twitter:description" content="有一份小小的礼物，穿过十二月的雪，悄悄来到你面前。">
+  <meta name="twitter:image" content="https://zyl0723.github.io/for-wangjing/assets/img/og-cover.png">
+  <link rel="canonical" href="https://zyl0723.github.io/for-wangjing/">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/LXGWWenKai-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/LXGWWenKai-Medium.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/CormorantGaramond-Roman.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/CormorantGaramond-Italic.woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="aurora aurora--one"></div>
+    <div class="aurora aurora--two"></div>
+    <div class="aurora aurora--three"></div>
+    <div class="starfield" id="starfield"></div>
+    <img class="forest" src="assets/img/forest.svg" alt="">
+    <div class="backdrop__vignette"></div>
+  </div>
+  <canvas class="snowfall" id="snowCanvas" aria-hidden="true"></canvas>
+  <canvas class="sparkles" id="sparkleCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="王婧的圣诞夜，回到封面">
+      <svg class="brand__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c.7 4.7 2.7 6.7 7.4 7.4-4.7.7-6.7 2.7-7.4 7.4-.7-4.7-2.7-6.7-7.4-7.4 4.7-.7 6.7-2.7 7.4-7.4Z" fill="currentColor"/></svg>
+      <span class="brand__text"><span class="brand__to">TO</span> 王婧</span>
+    </a>
+
+    <nav class="steps" aria-label="章节导航">
+      <a class="step" href="#/" data-route="/" aria-label="封面" title="封面"><span class="step__dot"></span></a>
+      <a class="step" href="#/snow" data-route="/snow" aria-label="初雪" title="初雪"><span class="step__dot"></span></a>
+      <a class="step" href="#/letter" data-route="/letter" aria-label="来信" title="来信"><span class="step__dot"></span></a>
+      <a class="step" href="#/tree" data-route="/tree" aria-label="圣诞树" title="圣诞树"><span class="step__dot"></span></a>
+    </nav>
+
+    <button class="music" id="musicToggle" type="button" aria-label="开启背景音乐" aria-pressed="false">
+      <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music__label" aria-hidden="true">音乐</span>
+    </button>
+  </header>
+
+  <main class="stage" id="main">
+
+    <!-- ───────────────────────── 封面 ───────────────────────── -->
+    <section class="scene scene--cover" id="scene-cover" data-route="/" aria-label="封面">
+      <div class="scene__inner">
+        <div class="cover-grid">
+          <div class="cover-copy">
+            <p class="eyebrow reveal" style="--d:.05s"><span>2026 · CHRISTMAS GIFT</span></p>
+            <h1 class="cover-title reveal" style="--d:.12s">王婧的<br><em>圣诞夜</em></h1>
+            <p class="cover-lead reveal" style="--d:.22s">有一份小小的礼物，穿过十二月的雪，悄悄来到你面前。</p>
+            <p class="cover-script reveal" style="--d:.30s">Merry Christmas, Jing.</p>
+          </div>
+
+          <div class="cover-visual reveal" style="--d:.26s">
+            <button class="gift-button" id="openGift" type="button" aria-label="拆开礼物">
+              <span class="gift-scene" aria-hidden="true">
+                <span class="gift-shadow"></span>
+                <span class="gift-glow"></span>
+                <span class="gift-box">
+                  <span class="gift-body">
+                    <span class="gift-pattern"></span>
+                    <span class="gift-ribbon gift-ribbon--v"></span>
+                    <span class="gift-ribbon gift-ribbon--h"></span>
+                    <span class="gift-shine"></span>
+                  </span>
+                  <span class="gift-lid-group">
+                    <span class="gift-lid">
+                      <span class="gift-lid__ribbon"></span>
+                    </span>
+                    <span class="gift-bow">
+                      <span class="gift-bow__loop gift-bow__loop--l"></span>
+                      <span class="gift-bow__loop gift-bow__loop--r"></span>
+                      <span class="gift-bow__knot"></span>
+                    </span>
+                    <span class="gift-tag">To 王婧</span>
+                  </span>
+                </span>
+              </span>
+              <span class="gift-cta" aria-hidden="true">
+                <span>拆开礼物</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 初雪 ───────────────────────── -->
+    <section class="scene scene--snow" id="scene-snow" data-route="/snow" aria-label="初雪">
+      <div class="scene__inner">
+        <header class="scene-heading">
+          <p class="eyebrow reveal" style="--d:.04s"><span>CHAPTER 01</span><i></i><span class="eyebrow__zh">初雪</span></p>
+          <h2 class="scene-title reveal" style="--d:.10s">把冬天，<em>摇一摇</em></h2>
+          <p class="scene-lead reveal" style="--d:.16s">轻点雪景球，收下三句藏在这场雪里的悄悄话。</p>
+        </header>
+
+        <div class="snow-stage reveal" style="--d:.22s">
+          <button class="globe" id="snowGlobe" type="button" aria-label="摇一摇雪景球，收下一句悄悄话">
+            <span class="globe__dome">
+              <svg class="globe__scene" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="globeClip"><circle cx="160" cy="160" r="150"/></clipPath>
+                  <linearGradient id="globeSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1b515d"/>
+                    <stop offset=".55" stop-color="#123b46"/>
+                    <stop offset="1" stop-color="#092029"/>
+                  </linearGradient>
+                  <radialGradient id="globeMoonGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#f7e8be" stop-opacity=".42"/>
+                    <stop offset=".55" stop-color="#f1dfb2" stop-opacity=".12"/>
+                    <stop offset="1" stop-color="#f1dfb2" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="globeWindowGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#ffd482" stop-opacity=".9"/>
+                    <stop offset=".5" stop-color="#f4bd64" stop-opacity=".32"/>
+                    <stop offset="1" stop-color="#f4bd64" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="globeSnowFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#edf4ec"/>
+                    <stop offset="1" stop-color="#b8ccc8"/>
+                  </linearGradient>
+                  <linearGradient id="globeRoof" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#923c36"/>
+                    <stop offset="1" stop-color="#4b2423"/>
+                  </linearGradient>
+                  <linearGradient id="globeWall" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#7e4f36"/>
+                    <stop offset="1" stop-color="#42291e"/>
+                  </linearGradient>
+                </defs>
+                <g clip-path="url(#globeClip)">
+                  <rect width="320" height="320" fill="url(#globeSky)"/>
+                  <circle cx="232" cy="84" r="60" fill="url(#globeMoonGlow)"/>
+                  <circle cx="232" cy="84" r="23" fill="#f3e4c0"/>
+                  <circle cx="224" cy="78" r="6" fill="#fbf1d9" opacity=".55"/>
+                  <g fill="#f6e8c7">
+                    <circle cx="58" cy="70" r="1.4" opacity=".75"/>
+                    <circle cx="108" cy="53" r="1.6" opacity=".65"/>
+                    <circle cx="168" cy="44" r="1.2" opacity=".8"/>
+                    <circle cx="286" cy="142" r="1.3" opacity=".6"/>
+                    <circle cx="44" cy="123" r="1.2" opacity=".5"/>
+                    <circle cx="262" cy="47" r="1.1" opacity=".7"/>
+                    <circle cx="148" cy="99" r="1" opacity=".45"/>
+                    <circle cx="84" cy="132" r="1.1" opacity=".38"/>
+                  </g>
+                  <path d="M0 213 C 40 194 74 200 114 201 C 154 202 184 190 222 194 C 256 197 288 186 320 180 L320 320 L0 320 Z" fill="#1b4545" opacity=".9"/>
+                  <g fill="#113a34" opacity=".9">
+                    <path d="M68 213 L82 172 L96 213 Z"/>
+                    <path d="M246 207 L263 158 L280 207 Z"/>
+                    <path d="M283 211 L296 178 L309 211 Z"/>
+                  </g>
+                  <path d="M0 224 C 54 208 104 223 155 213 C 209 202 254 216 320 197 L320 320 L0 320 Z" fill="#25514e" opacity=".82"/>
+
+                  <!-- 小木屋 -->
+                  <g>
+                    <rect x="119" y="185" width="9" height="23" rx="1" fill="#3e2a23"/>
+                    <path d="M121 181 C 115 176 127 171 121 164" fill="none" stroke="#d9d7ca" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+                    <circle cx="121" cy="188" r="20" fill="url(#globeWindowGlow)" opacity=".35"/>
+                    <rect x="89" y="211" width="60" height="32" fill="url(#globeWall)"/>
+                    <path d="M79 212 L119 183 L159 212 Z" fill="url(#globeRoof)"/>
+                    <path d="M87 209 Q119 183 151 209" fill="none" stroke="#eef3ea" stroke-width="5.2" stroke-linecap="round" opacity=".92"/>
+                    <path d="M112 199 Q119 194 126 199" fill="none" stroke="#f6f7ef" stroke-width="3.4" stroke-linecap="round" opacity=".8"/>
+                    <circle cx="111" cy="228" r="20" fill="url(#globeWindowGlow)" opacity=".62"/>
+                    <rect x="101" y="219" width="20" height="17" rx="1.5" fill="#ffd27d"/>
+                    <path d="M111 219v17M101 227.5h20" stroke="#6a3e25" stroke-width="1.8" opacity=".75"/>
+                    <rect x="131" y="224" width="11" height="19" rx="1" fill="#2b1d19"/>
+                    <circle cx="139" cy="234" r="1.2" fill="#f1c36d"/>
+                    <rect x="103" y="211" width="32" height="3" rx="1.5" fill="#e9e2cf" opacity=".75"/>
+                  </g>
+
+                  <!-- 左侧松树 -->
+                  <g>
+                    <path d="M47 163 L27 203 Q47 198 67 203 Z" fill="#0d342b"/>
+                    <path d="M47 185 L19 230 Q47 223 75 230 Z" fill="#103b30"/>
+                    <path d="M47 210 L12 260 Q47 251 82 260 Z" fill="#0b2b23"/>
+                    <path d="M47 164 L38 185M47 185 L31 207M47 210 L23 238" fill="none" stroke="#dbe8dd" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
+                    <path d="M43 164 L27 202M47 206 L11 258" fill="none" stroke="#7cab8a" stroke-width="1.1" stroke-linecap="round" opacity=".35"/>
+                  </g>
+                  <!-- 右侧松树 -->
+                  <g>
+                    <path d="M255 157 L235 198 Q255 193 275 198 Z" fill="#0c3028"/>
+                    <path d="M255 180 L227 224 Q255 218 283 224 Z" fill="#0f382e"/>
+                    <path d="M255 205 L220 254 Q255 246 290 254 Z" fill="#0a2820"/>
+                    <path d="M255 158 L247 178M255 180 L238 202M255 205 L231 232" fill="none" stroke="#dbe8dd" stroke-width="2.4" stroke-linecap="round" opacity=".48"/>
+                    <path d="M291 183 L282 202 Q291 199 300 202 Z" fill="#0d342b"/>
+                    <path d="M291 199 L275 227 Q291 222 307 227 Z" fill="#0b2b23"/>
+                    <path d="M291 200 L284 216M291 184 L285 200" fill="none" stroke="#dbe8dd" stroke-width="1.8" stroke-linecap="round" opacity=".43"/>
+                  </g>
+                  <path d="M0 248 C 48 236 98 249 146 244 C 196 238 248 247 320 231 L320 320 L0 320 Z" fill="url(#globeSnowFill)"/>
+                  <path d="M0 255 C 60 245 98 256 150 251 C 210 246 258 252 320 241" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+                  <ellipse cx="119" cy="247" rx="42" ry="3.4" fill="#d6e4de" opacity=".7"/>
+                </g>
+              </svg>
+              <span class="globe__snow" id="globeSnowLayer" aria-hidden="true"></span>
+              <span class="globe__glass" aria-hidden="true"></span>
+            </span>
+            <span class="globe__base" aria-hidden="true">
+              <span class="globe__plaque">WINTER · 2026</span>
+            </span>
+          </button>
+
+          <p class="snow-collection" id="snowCollection">
+            <span>已收下 <b id="snowCount">0</b> / 3 句悄悄话</span>
+            <span class="snow-dots" id="snowDots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </p>
+          <blockquote class="snow-message" id="snowMessage" aria-live="polite">雪球里藏了悄悄话，摇一摇试试看。</blockquote>
+          <div class="snow-action" id="snowAction">
+            <p class="snow-more" id="snowMore">再摇一摇，雪球里还有 <b id="snowLeft">3</b> 句悄悄话。</p>
+            <a class="btn btn--primary snow-next" id="snowNext" href="#/letter" hidden>
+              <span>去读一封信</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 来信 ───────────────────────── -->
+    <section class="scene scene--letter" id="scene-letter" data-route="/letter" aria-label="来信">
+      <div class="scene__inner">
+        <header class="scene-heading">
+          <p class="eyebrow reveal" style="--d:.04s"><span>CHAPTER 02</span><i></i><span class="eyebrow__zh">来信</span></p>
+          <h2 class="scene-title reveal" style="--d:.10s">见字<em>如面</em></h2>
+          <p class="scene-lead reveal" style="--d:.16s">有一封信，只想写给王婧。</p>
+        </header>
+
+        <div class="letter-stage reveal" style="--d:.22s" id="letterStage">
+          <div class="envelope-dock" id="envelopeDock">
+            <button class="envelope" id="openLetter" type="button" aria-label="拆开写给王婧的信" aria-expanded="false">
+              <span class="envelope__glow" aria-hidden="true"></span>
+              <span class="envelope__body" aria-hidden="true">
+                <span class="envelope__to">To&nbsp; 王婧</span>
+                <span class="envelope__stamp">
+                  <svg viewBox="0 0 48 56" aria-hidden="true">
+                    <rect x="1" y="1" width="46" height="54" rx="2" fill="#f3e4c8"/>
+                    <rect x="5" y="5" width="38" height="46" fill="none" stroke="#b24a46" stroke-width="1.2" stroke-dasharray="2.5 2.2"/>
+                    <path d="M24 13c.6 4 2.3 5.7 6.3 6.3-4 .6-5.7 2.3-6.3 6.3-.6-4-2.3-5.7-6.3-6.3 4-.6 5.7-2.3 6.3-6.3Z" fill="#b24a46"/>
+                    <text x="24" y="34" text-anchor="middle" font-size="9.5" font-family="Georgia, serif" font-weight="600" fill="#7e2a2f">25</text>
+                    <text x="24" y="44" text-anchor="middle" font-size="5.8" letter-spacing="1.6" font-family="Georgia, serif" fill="#a06054">DEC</text>
+                  </svg>
+                </span>
+              </span>
+              <span class="envelope__flap" aria-hidden="true"></span>
+              <span class="envelope__seal" aria-hidden="true">婧</span>
+              <span class="envelope__peek" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </span>
+            </button>
+            <p class="envelope-hint" id="envelopeHint">轻点信封，拆开这封信</p>
+          </div>
+
+          <article class="letter-paper" id="letterPaper" hidden tabindex="-1" aria-label="写给王婧的信">
+            <span class="letter-paper__clip" aria-hidden="true"></span>
+            <header class="letter-head">
+              <span class="letter-date">2026 · 冬</span>
+              <span class="letter-mark" aria-hidden="true">
+                <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="22" cy="22" r="15.5" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/><path d="M22 10c.7 4.5 2.6 6.4 7.1 7.1-4.5.7-6.4 2.6-7.1 7.1-.7-4.5-2.6-6.4-7.1-7.1 4.5-.7 6.4-2.6 7.1-7.1Z" fill="currentColor"/><text x="22" y="33" text-anchor="middle" font-size="7.5" font-family="Georgia, serif" letter-spacing="1" fill="currentColor">XMAS</text></svg>
+              </span>
+            </header>
+            <h3 class="letter-title">亲爱的王婧：</h3>
+            <div class="letter-body">
+              <p class="letter-line">圣诞快乐。</p>
+              <p class="letter-line">十二月很冷，但想到你，连风里都像藏着一颗糖。</p>
+              <p class="letter-line">谢谢你出现在我的生活里。愿你的圣诞树下堆满好消息，愿你的冬天总有热饮和暖光，愿你所期待的事，都一件一件，如约而来。</p>
+              <p class="letter-line">如果偶尔觉得世界太吵，就来找我。这里永远有一个位置，可以让你安心做自己。</p>
+              <p class="letter-line letter-line--last">愿你被爱，也自由。</p>
+            </div>
+            <footer class="letter-foot">
+              <p class="letter-sign">—— 一个永远站在你这边的朋友</p>
+              <p class="letter-en">Merry Christmas, Jing.</p>
+            </footer>
+          </article>
+
+          <div class="letter-next" id="letterNext" hidden>
+            <a class="btn btn--primary" href="#/tree">
+              <span>去看你的圣诞树</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 圣诞树 ───────────────────────── -->
+    <section class="scene scene--tree" id="scene-tree" data-route="/tree" aria-label="圣诞树">
+      <div class="scene__inner">
+        <header class="scene-heading tree-heading">
+          <p class="eyebrow reveal" style="--d:.04s"><span>CHAPTER 03</span><i></i><span class="eyebrow__zh">圣诞树</span></p>
+          <h2 class="tree-title reveal" style="--d:.10s">
+            <span class="tree-title__before">点亮你的<br><em>圣诞树</em></span>
+            <span class="tree-title__after">王婧，<br><em>圣诞快乐</em></span>
+          </h2>
+          <p class="tree-sub reveal" style="--d:.16s">
+            <span class="tree-sub__before">轻点树顶的星星，让这个夜晚亮起来。</span>
+            <span class="tree-sub__after">每一颗奶娃，都替我捎来一句祝福。</span>
+          </p>
+        </header>
+
+        <div class="tree-stage reveal" style="--d:.22s" id="treeStage">
+          <div class="tree-area" id="treeArea">
+            <div class="tree-halo" aria-hidden="true"></div>
+            <img class="tree-art" src="assets/img/tree.svg" width="400" height="600" alt="" draggable="false" aria-hidden="true">
+            <div class="tree-lights" id="treeLights" aria-hidden="true"></div>
+            <div class="tree-baubles" id="treeBaubles" aria-hidden="true"></div>
+
+            <button class="ornament ornament--1" type="button" style="--x:50%;--y:13.5%;--h:22%;--tilt:1.5deg;--i:0;--dur:4.9s" data-wish="愿你每天都有好事发生。" disabled aria-label="听第一颗奶娃的悄悄话">
+              <span class="ornament__swing">
+                <span class="ornament__string" aria-hidden="true"></span>
+                <span class="ornament__body">
+                  <img src="assets/img/naowa.png" width="318" height="624" alt="" draggable="false">
+                </span>
+              </span>
+            </button>
+
+            <button class="ornament ornament--2" type="button" style="--x:27%;--y:38.5%;--h:22.5%;--tilt:-7deg;--i:1;--dur:4.2s" data-wish="愿你所念之人，平安喜乐。" disabled aria-label="听第二颗奶娃的悄悄话">
+              <span class="ornament__swing">
+                <span class="ornament__string" aria-hidden="true"></span>
+                <span class="ornament__body">
+                  <img src="assets/img/naowa.png" width="318" height="624" alt="" draggable="false">
+                </span>
+              </span>
+            </button>
+
+            <button class="ornament ornament--3 ornament--flip" type="button" style="--x:73%;--y:38.5%;--h:22.5%;--tilt:6.5deg;--i:2;--dur:4.9s" data-wish="愿你的烦恼，像雪一样悄悄融化。" disabled aria-label="听第三颗奶娃的悄悄话">
+              <span class="ornament__swing">
+                <span class="ornament__string" aria-hidden="true"></span>
+                <span class="ornament__body">
+                  <img src="assets/img/naowa.png" width="318" height="624" alt="" draggable="false">
+                </span>
+              </span>
+            </button>
+
+            <button class="ornament ornament--4 ornament--flip" type="button" style="--x:32%;--y:61%;--h:22.5%;--tilt:-4deg;--i:3;--dur:4.5s" data-wish="愿你吃嘛嘛香，夜夜好眠。" disabled aria-label="听第四颗奶娃的悄悄话">
+              <span class="ornament__swing">
+                <span class="ornament__string" aria-hidden="true"></span>
+                <span class="ornament__body">
+                  <img src="assets/img/naowa.png" width="318" height="624" alt="" draggable="false">
+                </span>
+              </span>
+            </button>
+
+            <button class="ornament ornament--5" type="button" style="--x:68%;--y:61%;--h:22.5%;--tilt:5deg;--i:4;--dur:5s" data-wish="愿所有美好，都如约而至。" disabled aria-label="听第五颗奶娃的悄悄话">
+              <span class="ornament__swing">
+                <span class="ornament__string" aria-hidden="true"></span>
+                <span class="ornament__body">
+                  <img src="assets/img/naowa.png" width="318" height="624" alt="" draggable="false">
+                </span>
+              </span>
+            </button>
+
+            <button class="ornament ornament--6" type="button" style="--x:50%;--y:69.5%;--h:22.5%;--tilt:-1.5deg;--i:5;--dur:4.7s" data-wish="王婧，要一直开心呀。" disabled aria-label="听第六颗奶娃的悄悄话">
+              <span class="ornament__swing">
+                <span class="ornament__string" aria-hidden="true"></span>
+                <span class="ornament__body">
+                  <img src="assets/img/naowa.png" width="318" height="624" alt="" draggable="false">
+                </span>
+              </span>
+            </button>
+
+            <button class="tree-star" id="treeStar" type="button" aria-label="点亮圣诞树" aria-pressed="false">
+              <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="starGrad" x1="0" y1="0" x2="0.9" y2="1">
+                    <stop offset="0" stop-color="#fff3ce"/>
+                    <stop offset=".45" stop-color="#f7cf82"/>
+                    <stop offset="1" stop-color="#d8993e"/>
+                  </linearGradient>
+                </defs>
+                <path d="M50 7c2.4 17.5 7.9 25.8 12.4 30.3C66.9 41.8 75.2 47.3 92.7 49.7 75.2 52.1 66.9 57.6 62.4 62.1 57.9 66.6 52.4 75 50 92.3 47.6 75 42.1 66.6 37.6 62.1 33.1 57.6 24.8 52.1 7.3 49.7 24.8 47.3 33.1 41.8 37.6 37.3 42.1 32.8 47.6 24.4 50 7Z" fill="url(#starGrad)" stroke="#fbe3ae" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="50" cy="50" r="7" fill="#fff8e7" opacity=".65"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="tree-panel">
+            <div class="tree-panel__before">
+              <p class="tree-hint">树顶的星星，正在等你。</p>
+              <button class="btn btn--primary" id="lightTree" type="button">
+                <span>点亮圣诞树</span>
+                <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="tree-panel__after">
+              <div class="wish-chip" id="wishChip" aria-live="polite">
+                <span class="wish-chip__mark" aria-hidden="true">“</span>
+                <span class="wish-chip__text" id="wishText">点一颗奶娃，收下一句悄悄话。</span>
+                <span class="wish-chip__mark wish-chip__mark--end" aria-hidden="true">”</span>
+              </div>
+              <a class="tree-back" href="index.html#/">回到封面，重新开始</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="noscript">请开启 JavaScript，才能拆开这份送给王婧的圣诞礼物。</div>
+  </noscript>
+</body>
+</html>
